@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work · Aniket Kumar</title>
+  <meta name="description" content="Aniket Kumar's work at Amdocs (LangGraph compliance agents) and Vogueish (production RAG).">
+  <meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1110" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121413'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' font-weight='600' fill='%23f6f6f4' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">AK</span>Aniket Kumar</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a class="btn btn-sm nav-cta" href="assets/Aniket_Kumar_Resume.pdf" download>Résumé</a>
+      <button class="menu-btn" aria-expanded="false" aria-label="Open menu">Menu</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap page-head">
+      <span class="eyebrow rise" style="--i:0">Experience</span>
+      <h1 class="h1 rise" style="--i:1">Shipping AI where it has to work.</h1>
+      <p class="lede rise" style="--i:2">Two internships, both in production: an agentic compliance system for an enterprise telecom platform, and a retrieval assistant used by thousands of shoppers.</p>
+    </section>
+
+    <!-- Amdocs -->
+    <article class="wrap role" id="amdocs" aria-labelledby="amdocs-h">
+      <div class="role-head">
+        <span class="when" data-reveal>Feb 2026 – Jun 2026 · Pune, on-site</span>
+        <h2 class="h2" id="amdocs-h" data-reveal style="--i:1">Software Engineer Intern, <span class="org">Amdocs</span></h2>
+        <ul class="points">
+          <li data-reveal style="--i:2">Built <b>autonomous compliance verification workflows</b> with Python, LangGraph, LangChain and Azure OpenAI. Agents audit system configuration across <b>15+ enterprise Linux servers</b>, exposed to other teams through secure REST APIs.</li>
+          <li data-reveal style="--i:3">Cut the manual security audit cycle by <b>85%, from 4 hours to 35 minutes</b>, through automated LLM-assisted checks.</li>
+          <li data-reveal style="--i:4">Engineered backend services in <b>Java and Spring Boot</b> to orchestrate infrastructure automation and internal workflows.</li>
+          <li data-reveal style="--i:5">Took applications from local development into a <b>tightly restricted production environment</b>, working through corporate security guardrails and proxy configuration.</li>
+          <li data-reveal style="--i:6">Containerised <b>10+ microservices</b> with Docker and Kubernetes, automated provisioning with Ansible, and kept Jenkins CI/CD pipelines running to ship releases <b>30% faster</b>.</li>
+        </ul>
+        <div class="stack" data-reveal style="--i:7">
+          <span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">Azure OpenAI</span><span class="tag">n8n</span><span class="tag">Python</span><span class="tag">Java · Spring Boot</span><span class="tag">Kubernetes</span><span class="tag">Ansible</span><span class="tag">Docker</span><span class="tag">Jenkins</span>
+        </div>
+      </div>
+
+      <div class="role-demo" data-reveal style="--i:2">
+        <div class="window boxed" id="agent-demo" role="img" aria-label="Animated demo: an agent plans, inspects 15 hosts, flags two misconfigurations and writes a report">
+          <div class="win-bar">
+            <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="win-title">compliance-agent · run 214</span>
+            <span class="win-title" style="margin-left:auto">elapsed <span class="elapsed">00:00</span></span>
+          </div>
+          <div class="agent" aria-hidden="true">
+            <div class="graph">
+              <div class="node">plan<small>load benchmark</small></div>
+              <div class="node">inspect<small>read configs</small></div>
+              <div class="node">evaluate<small>LLM + rules</small></div>
+              <div class="node">report<small>draft ticket</small></div>
+            </div>
+            <div class="hosts">
+              <div class="host" data-name="lnx-01"><i></i>lnx-01</div><div class="host" data-name="lnx-02"><i></i>lnx-02</div><div class="host" data-name="lnx-03"><i></i>lnx-03</div><div class="host" data-name="lnx-04"><i></i>lnx-04</div><div class="host" data-name="lnx-05"><i></i>lnx-05</div>
+              <div class="host" data-name="lnx-06"><i></i>lnx-06</div><div class="host" data-name="lnx-07"><i></i>lnx-07</div><div class="host" data-name="lnx-08"><i></i>lnx-08</div><div class="host" data-name="lnx-09"><i></i>lnx-09</div><div class="host" data-name="lnx-10"><i></i>lnx-10</div>
+              <div class="host" data-name="lnx-11"><i></i>lnx-11</div><div class="host" data-name="lnx-12"><i></i>lnx-12</div><div class="host" data-name="lnx-13"><i></i>lnx-13</div><div class="host" data-name="lnx-14"><i></i>lnx-14</div><div class="host" data-name="lnx-15"><i></i>lnx-15</div>
+            </div>
+            <div class="log"></div>
+          </div>
+        </div>
+
+        <div class="compare" data-observe style="margin-top:22px" aria-label="Audit duration: manual 4 hours, agent 35 minutes">
+          <div class="cmp-row"><span>manual</span><span class="cmp-track"><b style="--w:1"></b></span><span class="val">4 h</span></div>
+          <div class="cmp-row agent-row"><span>with agent</span><span class="cmp-track"><b style="--w:0.146"></b></span><span class="val">35 min</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Vogueish -->
+    <article class="wrap role" id="vogueish" aria-labelledby="vog-h">
+      <div class="role-head">
+        <span class="when" data-reveal>May 2025 – Jul 2025</span>
+        <h2 class="h2" id="vog-h" data-reveal style="--i:1">ML / Backend Developer Intern, <span class="org">Vogueish</span></h2>
+        <ul class="points">
+          <li data-reveal style="--i:2">Designed and deployed <b>production RAG</b> with LangChain and the Gemini API: semantic vector retrieval and context-aware prompt templates for <b>5,000+ active users</b>.</li>
+          <li data-reveal style="--i:3">Tuned the vector retrieval pipeline and added query caching, bringing API latency down <b>35% to under 200 ms</b>.</li>
+          <li data-reveal style="--i:4">Wrote async Python REST APIs and data pipelines serving <b>40,000+ requests a day at 99.9% uptime</b>, covered by unit tests written test-first.</li>
+        </ul>
+        <div class="stack" data-reveal style="--i:5">
+          <span class="tag">LangChain</span><span class="tag">Gemini API</span><span class="tag">Vector DB</span><span class="tag">FastAPI</span><span class="tag">Redis</span><span class="tag">TDD</span>
+        </div>
+      </div>
+
+      <div class="role-demo" data-reveal style="--i:2">
+        <div class="window boxed">
+          <div class="win-bar">
+            <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="win-title">retrieval-api · p50 latency</span>
+          </div>
+          <div class="lat">
+            <div class="lat-head">
+              <div><span class="big">&lt;200 ms</span> <span class="muted mono">API response</span></div>
+              <span class="delta">−35%</span>
+            </div>
+            <svg class="draw" data-observe viewBox="0 0 400 160" role="img" aria-label="API latency dropped by 35 percent to under 200 ms after the caching and retrieval changes shipped">
+              <line class="budget" x1="0" y1="76" x2="400" y2="76"/>
+              <text class="budget-label" x="398" y="70" text-anchor="end">200 ms budget</text>
+              <line x1="160" y1="8" x2="160" y2="140" stroke="var(--line-strong)" stroke-width="1"/>
+              <text class="axis" x="166" y="18">caching shipped</text>
+              <path class="line-before" d="M0 50 L40 44 L80 52 L120 40 L160 48 L200 45 L240 53 L280 42 L320 49 L360 46 L400 50"/>
+              <path class="line-after" d="M0 50 L40 44 L80 52 L120 40 L160 48 L180 68 L200 82 L240 79 L280 84 L320 80 L360 83 L400 81"/>
+              <text class="axis" x="0" y="156">wk 1</text>
+              <text class="axis" x="200" y="156" text-anchor="middle">wk 5</text>
+              <text class="axis" x="400" y="156" text-anchor="end">wk 10</text>
+            </svg>
+            <div class="lat-legend"><span><i></i>after</span><span><i class="b"></i>previous baseline</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="wrap cta" aria-labelledby="cta-h">
+      <h2 class="h2" id="cta-h" data-reveal>Next: the systems I built on my own.</h2>
+      <div data-reveal style="--i:1"><a class="btn btn-primary" href="projects.html">View projects <span class="arrow" aria-hidden="true">→</span></a></div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>© <span data-year>2026</span> Aniket Kumar</span>
+    <nav aria-label="Elsewhere">
+      <a href="https://github.com/AniketOP" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/aniket-k-13287a256" rel="noopener">LinkedIn</a>
+      <a href="mailto:aniketsinghkumar11@gmail.com">Email</a>
+    </nav>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/edit.js"></script>
+  <script src="assets/js/demos.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · Aniket Kumar</title>
+  <meta name="description" content="A distributed webhook delivery platform and a multi-tenant SaaS, designed and built by Aniket Kumar.">
+  <meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1110" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121413'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' font-weight='600' fill='%23f6f6f4' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">AK</span>Aniket Kumar</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a class="btn btn-sm nav-cta" href="assets/Aniket_Kumar_Resume.pdf" download>Résumé</a>
+      <button class="menu-btn" aria-expanded="false" aria-label="Open menu">Menu</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap page-head">
+      <span class="eyebrow rise" style="--i:0">Projects</span>
+      <h1 class="h1 rise" style="--i:1">Built for real problems.</h1>
+      <p class="lede rise" style="--i:2">One AI product I built for myself, and two systems where I learned to make the layer underneath AI reliable: queues, databases and APIs.</p>
+    </section>
+
+    <article class="wrap project" id="meetai" aria-labelledby="meet-h">
+      <div class="project-head">
+        <div>
+          <span class="eyebrow" data-reveal>Next.js · Stream Video SDK · Groq Whisper · Inngest</span>
+          <h2 class="h2" id="meet-h" data-reveal style="--i:1">MeetAI</h2>
+        </div>
+        <p data-reveal style="--i:2">Online classes were hard to keep up with, so I built the tool I wanted. MeetAI captures a video call with the Stream Video SDK, transcribes it in real time with Whisper-large-v3 on Groq, and turns the transcript into a summary with action items. The pipeline runs as event-driven background jobs on Next.js and Inngest.</p>
+      </div>
+
+      <div data-reveal="clip">
+        <div class="window boxed" id="meet-demo" role="img" aria-label="Animated demo: a lecture call is transcribed live, speaker by speaker, then summarized into key points and action items">
+          <div class="win-bar">
+            <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="win-title">MeetAI · ML-301 lecture</span>
+            <span class="rec"><i></i>REC <span class="rec-time">00:00</span></span>
+          </div>
+          <div class="meet" aria-hidden="true">
+            <div class="tiles">
+              <div class="tile speaking"><span class="av">PR</span><span class="nm">Prof. Rao</span><span class="lvl"><i></i><i></i><i></i></span></div>
+              <div class="tile"><span class="av">AK</span><span class="nm">Aniket</span><span class="lvl"><i></i><i></i><i></i></span></div>
+              <div class="tile"><span class="av">SM</span><span class="nm">Sneha</span><span class="lvl"><i></i><i></i><i></i></span></div>
+              <div class="tile"><span class="av">RV</span><span class="nm">Rohan</span><span class="lvl"><i></i><i></i><i></i></span></div>
+            </div>
+            <div class="transcript">
+              <div class="tx-head"><span>Live transcript</span><span class="mono muted">whisper-large-v3 · Groq</span></div>
+              <div class="tx-lines"></div>
+              <div class="summary" data-step data-hidden>
+                <span class="sum-title">Summary</span>
+                <ul>
+                  <li>Learning rate sets the step size in gradient descent</li>
+                  <li><b>Assignment 3</b> due Friday</li>
+                  <li><b>Quiz Monday</b> covers chapters 4–5</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="facts">
+        <div class="fact" data-reveal><b>Real time</b><span>speech to text with Whisper-large-v3 served on Groq</span></div>
+        <div class="fact" data-reveal style="--i:1"><b>Summaries</b><span>an LLM turns the transcript into key points and action items</span></div>
+        <div class="fact" data-reveal style="--i:2"><b>Event-driven</b><span>background jobs orchestrated with Inngest on Next.js</span></div>
+      </div>
+      <p style="margin-top:32px" data-reveal><a class="btn btn-sm" href="https://github.com/AniketOP" rel="noopener">Source on GitHub <span class="arrow" aria-hidden="true">→</span></a></p>
+    </article>
+
+    <article class="wrap project" id="webhooks" aria-labelledby="wh-h">
+      <div class="project-head">
+        <div>
+          <span class="eyebrow" data-reveal>Python · Kafka · PostgreSQL · Docker</span>
+          <h2 class="h2" id="wh-h" data-reveal style="--i:1">Distributed webhook delivery platform</h2>
+        </div>
+        <p data-reveal style="--i:2">An async event dispatch engine. When a receiver goes down, deliveries back off in three tiers, a circuit breaker stops the bleeding, and anything that still fails lands in a dead-letter queue for replay. Testcontainers runs the full integration suite against real Kafka and Postgres.</p>
+      </div>
+
+      <div data-reveal="clip">
+        <div class="window boxed" id="pipe-demo" role="img" aria-label="Animated demo: events flow to three endpoints; the CRM endpoint fails, retries back off at 1, 4 and 16 seconds, the circuit breaker opens, the event moves to the dead-letter queue, and the breaker recovers">
+          <div class="win-bar">
+            <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="win-title">dispatcher · prod</span>
+          </div>
+          <div class="pipe" aria-hidden="true">
+            <div class="pipe-lanes">
+              <div class="lane" data-lane="topic"><span class="lane-title"><span>topic: events</span></span></div>
+              <div class="lane">
+                <span class="lane-title"><span>endpoints</span></span>
+                <div class="endpoint" data-endpoint="acme"><span>acme.io/hooks</span><span class="st">200</span></div>
+                <div class="endpoint" data-endpoint="billing"><span>billing.internal</span><span class="st">200</span></div>
+                <div class="endpoint" data-endpoint="crm"><span>crm.partner.net</span><span class="st">200</span></div>
+              </div>
+              <div class="lane">
+                <span class="lane-title"><span>retry policy</span></span>
+                <div class="evt"><span>tier 1</span><span>1s</span></div>
+                <div class="evt"><span>tier 2</span><span>4s</span></div>
+                <div class="evt"><span>tier 3</span><span>16s</span></div>
+                <div class="evt"><span>then</span><span>DLQ</span></div>
+              </div>
+              <div class="lane" data-lane="outcome"><span class="lane-title"><span>deliveries</span></span></div>
+            </div>
+            <div class="pipe-foot">
+              <span>delivered <b class="delivered">1,284,310</b></span>
+              <span>throughput <b class="rate">1,214/s</b></span>
+              <span class="breaker" data-state="closed">crm breaker <span class="st">closed</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="facts">
+        <div class="fact" data-reveal><b>1,200+/s</b><span>benchmarked deliveries per second with zero race conditions, coordinated through PostgreSQL and Kafka</span></div>
+        <div class="fact" data-reveal style="--i:1"><b>99.95%</b><span>delivery reliability across external endpoints with backoff, breakers and DLQ</span></div>
+        <div class="fact" data-reveal style="--i:2"><b>End to end</b><span>contract tests on real Kafka and Postgres via Testcontainers</span></div>
+      </div>
+      <p style="margin-top:32px" data-reveal><a class="btn btn-sm" href="https://github.com/AniketOP" rel="noopener">Source on GitHub <span class="arrow" aria-hidden="true">→</span></a></p>
+    </article>
+
+    <article class="wrap project" id="saas" aria-labelledby="saas-h">
+      <div class="project-head">
+        <div>
+          <span class="eyebrow" data-reveal>React · REST APIs · Python / Java</span>
+          <h2 class="h2" id="saas-h" data-reveal style="--i:1">Multi-tenant SaaS platform</h2>
+        </div>
+        <p data-reveal style="--i:2">A full-stack app connecting a responsive React client to secure REST APIs, with each tenant's data isolated from every other tenant's. Role-based access control decides what a user can do inside their tenant; isolation decides what they can never see. Load tested with k6.</p>
+      </div>
+
+      <div data-reveal="clip">
+        <div class="window boxed" id="tenancy-demo" role="img" aria-label="Animated demo: a user from tenant Globex requests Acme's invoices and is refused with a 403; their own invoices return">
+          <div class="win-bar">
+            <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="win-title req-line">session: tenant=globex · role=analyst</span>
+          </div>
+          <div class="tenancy" aria-hidden="true">
+            <div class="tenant">
+              <div class="t-name"><span>acme</span><span class="role-chip">12 users</span></div>
+              <span class="bar" style="width:90%"></span><span class="bar" style="width:72%"></span><span class="bar" style="width:80%"></span>
+              <span class="deny">403 · row policy: tenant_id = current_tenant()</span>
+            </div>
+            <div class="tenant">
+              <div class="t-name"><span>globex</span><span class="role-chip">analyst</span></div>
+              <span class="bar" style="width:84%"></span><span class="bar" style="width:64%"></span><span class="bar" style="width:76%"></span>
+            </div>
+            <div class="tenant">
+              <div class="t-name"><span>initech</span><span class="role-chip">7 users</span></div>
+              <span class="bar" style="width:78%"></span><span class="bar" style="width:88%"></span><span class="bar" style="width:60%"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="facts">
+        <div class="fact" data-reveal><b>p95 &lt; 850 ms</b><span>under k6 load across the core API endpoints</span></div>
+        <div class="fact" data-reveal style="--i:1"><b>RBAC</b><span>role-based access control with tenant data isolation</span></div>
+        <div class="fact" data-reveal style="--i:2"><b>Event pipelines</b><span>automated jobs on a relational schema designed for tenant scoping</span></div>
+      </div>
+      <p style="margin-top:32px" data-reveal><a class="btn btn-sm" href="https://github.com/AniketOP" rel="noopener">Source on GitHub <span class="arrow" aria-hidden="true">→</span></a></p>
+    </article>
+
+    <section class="wrap cta" aria-labelledby="cta-h">
+      <h2 class="h2" id="cta-h" data-reveal>Who’s behind the code.</h2>
+      <div data-reveal style="--i:1"><a class="btn btn-primary" href="about.html">About me <span class="arrow" aria-hidden="true">→</span></a></div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>© <span data-year>2026</span> Aniket Kumar</span>
+    <nav aria-label="Elsewhere">
+      <a href="https://github.com/AniketOP" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/aniket-k-13287a256" rel="noopener">LinkedIn</a>
+      <a href="mailto:aniketsinghkumar11@gmail.com">Email</a>
+    </nav>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/edit.js"></script>
+  <script src="assets/js/demos.js"></script>
+</body>
+</html>
