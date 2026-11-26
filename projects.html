@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects · Aniket Kumar</title>
-  <meta name="description" content="A distributed webhook delivery platform and a multi-tenant SaaS, designed and built by Aniket Kumar.">
+  <meta name="description" content="MeetAI, WebhookRelay and a multi-tenant billing platform, designed and built by Aniket Kumar.">
   <meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1110" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,10 +41,10 @@
     <article class="wrap project" id="meetai" aria-labelledby="meet-h">
       <div class="project-head">
         <div>
-          <span class="eyebrow" data-reveal>Next.js · Stream Video SDK · Groq Whisper · Inngest</span>
+          <span class="eyebrow" data-reveal>Next.js 15 · Stream Video &amp; Chat · OpenAI · Whisper · Inngest</span>
           <h2 class="h2" id="meet-h" data-reveal style="--i:1">MeetAI</h2>
         </div>
-        <p data-reveal style="--i:2">Online classes were hard to keep up with, so I built the tool I wanted. MeetAI captures a video call with the Stream Video SDK, transcribes it in real time with Whisper-large-v3 on Groq, and turns the transcript into a summary with action items. The pipeline runs as event-driven background jobs on Next.js and Inngest.</p>
+        <p data-reveal style="--i:2">Online classes were hard to keep up with, so I built the tool I wanted. MeetAI is a video meeting platform on the Stream Video and Chat SDKs where custom AI agents can join the call. Every meeting is transcribed (Whisper-large-v3 on Groq) and summarized by OpenAI models in Inngest background jobs, and afterwards you can search the transcript or ask the meeting questions like “what were the action items?”. Auth runs on Better Auth and subscriptions on Polar.</p>
       </div>
 
       <div data-reveal="clip">
@@ -78,24 +78,24 @@
       </div>
 
       <div class="facts">
-        <div class="fact" data-reveal><b>Real time</b><span>speech to text with Whisper-large-v3 served on Groq</span></div>
-        <div class="fact" data-reveal style="--i:1"><b>Summaries</b><span>an LLM turns the transcript into key points and action items</span></div>
-        <div class="fact" data-reveal style="--i:2"><b>Event-driven</b><span>background jobs orchestrated with Inngest on Next.js</span></div>
+        <div class="fact" data-reveal><b>AI in the call</b><span>custom real-time agents join the meeting to answer questions and assist</span></div>
+        <div class="fact" data-reveal style="--i:1"><b>Ask the meeting</b><span>summaries, full transcripts, transcript search and Q&amp;A after every call</span></div>
+        <div class="fact" data-reveal style="--i:2"><b>Event-driven</b><span>summary and video processing as Inngest jobs on Next.js 15 and React 19</span></div>
       </div>
-      <p style="margin-top:32px" data-reveal><a class="btn btn-sm" href="https://github.com/AniketOP" rel="noopener">Source on GitHub <span class="arrow" aria-hidden="true">→</span></a></p>
+      <p style="margin-top:32px" data-reveal><a class="btn btn-sm" href="https://github.com/AniketOP/MeetAI-The-Intelligent-Meeting-Platform" target="_blank" rel="noopener">View MeetAI on GitHub <span class="arrow" aria-hidden="true">↗</span></a></p>
     </article>
 
     <article class="wrap project" id="webhooks" aria-labelledby="wh-h">
       <div class="project-head">
         <div>
-          <span class="eyebrow" data-reveal>Python · Kafka · PostgreSQL · Docker</span>
-          <h2 class="h2" id="wh-h" data-reveal style="--i:1">Distributed webhook delivery platform</h2>
+          <span class="eyebrow" data-reveal>Java 21 · Spring Boot · Kafka · PostgreSQL · React</span>
+          <h2 class="h2" id="wh-h" data-reveal style="--i:1">WebhookRelay: distributed webhook delivery</h2>
         </div>
-        <p data-reveal style="--i:2">An async event dispatch engine. When a receiver goes down, deliveries back off in three tiers, a circuit breaker stops the bleeding, and anything that still fails lands in a dead-letter queue for replay. Testcontainers runs the full integration suite against real Kafka and Postgres.</p>
+        <p data-reveal style="--i:2">WebhookRelay takes events in through Kafka and delivers them to subscribers. When a receiver goes down, retries back off exponentially (30·2ⁿ seconds), a per-subscriber Resilience4j circuit breaker stops the bleeding, and after five failures the delivery lands in a dead-letter queue for manual replay. Retry pollers claim work with <code>SELECT … FOR UPDATE SKIP LOCKED</code>, so scaled-out nodes never deliver twice. Payloads are HMAC-SHA256 signed, carry idempotency keys, and subscriber URLs are checked against SSRF.</p>
       </div>
 
       <div data-reveal="clip">
-        <div class="window boxed" id="pipe-demo" role="img" aria-label="Animated demo: events flow to three endpoints; the CRM endpoint fails, retries back off at 1, 4 and 16 seconds, the circuit breaker opens, the event moves to the dead-letter queue, and the breaker recovers">
+        <div class="window boxed" id="pipe-demo" role="img" aria-label="Animated demo: events flow to three endpoints; the CRM endpoint fails, retries back off from 30 seconds and double each time, the circuit breaker opens, after five failures the event moves to the dead-letter queue, and the breaker recovers">
           <div class="win-bar">
             <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
             <span class="win-title">dispatcher · prod</span>
@@ -110,11 +110,11 @@
                 <div class="endpoint" data-endpoint="crm"><span>crm.partner.net</span><span class="st">200</span></div>
               </div>
               <div class="lane">
-                <span class="lane-title"><span>retry policy</span></span>
-                <div class="evt"><span>tier 1</span><span>1s</span></div>
-                <div class="evt"><span>tier 2</span><span>4s</span></div>
-                <div class="evt"><span>tier 3</span><span>16s</span></div>
-                <div class="evt"><span>then</span><span>DLQ</span></div>
+                <span class="lane-title"><span>backoff 30·2ⁿ s</span></span>
+                <div class="evt"><span>retry 1</span><span>30s</span></div>
+                <div class="evt"><span>retry 2</span><span>60s</span></div>
+                <div class="evt"><span>retry 3–4</span><span>120s+</span></div>
+                <div class="evt"><span>5 fails</span><span>DLQ</span></div>
               </div>
               <div class="lane" data-lane="outcome"><span class="lane-title"><span>deliveries</span></span></div>
             </div>
@@ -128,40 +128,40 @@
       </div>
 
       <div class="facts">
-        <div class="fact" data-reveal><b>1,200+/s</b><span>benchmarked deliveries per second with zero race conditions, coordinated through PostgreSQL and Kafka</span></div>
-        <div class="fact" data-reveal style="--i:1"><b>99.95%</b><span>delivery reliability across external endpoints with backoff, breakers and DLQ</span></div>
-        <div class="fact" data-reveal style="--i:2"><b>End to end</b><span>contract tests on real Kafka and Postgres via Testcontainers</span></div>
+        <div class="fact" data-reveal><b>1,200+/s</b><span>benchmarked deliveries, with zero double-dispatch thanks to <code>SKIP LOCKED</code> pollers</span></div>
+        <div class="fact" data-reveal style="--i:1"><b>99.95%</b><span>delivery reliability with backoff, circuit breakers, a DLQ and replay</span></div>
+        <div class="fact" data-reveal style="--i:2"><b>Secure by default</b><span>HMAC-SHA256 signing, SSRF checks, and Testcontainers tests on real PostgreSQL</span></div>
       </div>
-      <p style="margin-top:32px" data-reveal><a class="btn btn-sm" href="https://github.com/AniketOP" rel="noopener">Source on GitHub <span class="arrow" aria-hidden="true">→</span></a></p>
+      <p style="margin-top:32px" data-reveal><a class="btn btn-sm" href="https://github.com/AniketOP/Webhook-Relay" target="_blank" rel="noopener">View WebhookRelay on GitHub <span class="arrow" aria-hidden="true">↗</span></a></p>
     </article>
 
-    <article class="wrap project" id="saas" aria-labelledby="saas-h">
+    <article class="wrap project" id="billing" aria-labelledby="saas-h">
       <div class="project-head">
         <div>
-          <span class="eyebrow" data-reveal>React · REST APIs · Python / Java</span>
-          <h2 class="h2" id="saas-h" data-reveal style="--i:1">Multi-tenant SaaS platform</h2>
+          <span class="eyebrow" data-reveal>Java 21 · Spring Boot · Couchbase · Kafka · React</span>
+          <h2 class="h2" id="saas-h" data-reveal style="--i:1">Multi-tenant billing platform</h2>
         </div>
-        <p data-reveal style="--i:2">A full-stack app connecting a responsive React client to secure REST APIs, with each tenant's data isolated from every other tenant's. Role-based access control decides what a user can do inside their tenant; isolation decides what they can never see. Load tested with k6.</p>
+        <p data-reveal style="--i:2">One backend, many housing societies, each with its own units, owners, invoices and payments. Isolation is enforced three times: JWT claims carry the tenant, a request guard rejects any tenant mismatch with a 403, and every record is ownership-checked again on load. Invoices generate on each society’s billing day through Kafka, carry balances forward, add late fees, and move from pending to partial to paid as payments land. Load tested with k6.</p>
       </div>
 
       <div data-reveal="clip">
-        <div class="window boxed" id="tenancy-demo" role="img" aria-label="Animated demo: a user from tenant Globex requests Acme's invoices and is refused with a 403; their own invoices return">
+        <div class="window boxed" id="tenancy-demo" role="img" aria-label="Animated demo: an admin of the Green Acres society requests Palm Grove's invoices and is refused with a 403; their own invoices return">
           <div class="win-bar">
             <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
-            <span class="win-title req-line">session: tenant=globex · role=analyst</span>
+            <span class="win-title req-line">session: tenant=green-acres · role=ADMIN</span>
           </div>
           <div class="tenancy" aria-hidden="true">
             <div class="tenant">
-              <div class="t-name"><span>acme</span><span class="role-chip">12 users</span></div>
+              <div class="t-name"><span>palm-grove</span><span class="role-chip">48 units</span></div>
               <span class="bar" style="width:90%"></span><span class="bar" style="width:72%"></span><span class="bar" style="width:80%"></span>
-              <span class="deny">403 · row policy: tenant_id = current_tenant()</span>
+              <span class="deny">403 · TenantGuard: URL tenant ≠ token tenant</span>
             </div>
             <div class="tenant">
-              <div class="t-name"><span>globex</span><span class="role-chip">analyst</span></div>
+              <div class="t-name"><span>green-acres</span><span class="role-chip">ADMIN</span></div>
               <span class="bar" style="width:84%"></span><span class="bar" style="width:64%"></span><span class="bar" style="width:76%"></span>
             </div>
             <div class="tenant">
-              <div class="t-name"><span>initech</span><span class="role-chip">7 users</span></div>
+              <div class="t-name"><span>lake-view</span><span class="role-chip">31 units</span></div>
               <span class="bar" style="width:78%"></span><span class="bar" style="width:88%"></span><span class="bar" style="width:60%"></span>
             </div>
           </div>
@@ -170,10 +170,10 @@
 
       <div class="facts">
         <div class="fact" data-reveal><b>p95 &lt; 850 ms</b><span>under k6 load across the core API endpoints</span></div>
-        <div class="fact" data-reveal style="--i:1"><b>RBAC</b><span>role-based access control with tenant data isolation</span></div>
-        <div class="fact" data-reveal style="--i:2"><b>Event pipelines</b><span>automated jobs on a relational schema designed for tenant scoping</span></div>
+        <div class="fact" data-reveal style="--i:1"><b>3 layers</b><span>of tenant isolation: JWT claims, a request guard, and per-record ownership checks</span></div>
+        <div class="fact" data-reveal style="--i:2"><b>100 tests</b><span>covering the service layer and every security component</span></div>
       </div>
-      <p style="margin-top:32px" data-reveal><a class="btn btn-sm" href="https://github.com/AniketOP" rel="noopener">Source on GitHub <span class="arrow" aria-hidden="true">→</span></a></p>
+      <p style="margin-top:32px" data-reveal><a class="btn btn-sm" href="https://github.com/AniketOP/Multi-Tenant-Billing-Platform" target="_blank" rel="noopener">View the billing platform on GitHub <span class="arrow" aria-hidden="true">↗</span></a></p>
     </article>
 
     <section class="wrap cta" aria-labelledby="cta-h">

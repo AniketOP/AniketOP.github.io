@@ -110,7 +110,7 @@
   const COMMANDS = [
     { group: 'Go to', label: 'Home', hint: 'index', run: () => (location.href = 'index.html') },
     { group: 'Go to', label: 'Work · Amdocs, Vogueish', hint: 'work', run: () => (location.href = 'work.html') },
-    { group: 'Go to', label: 'Projects · MeetAI, Webhooks, SaaS', hint: 'projects', run: () => (location.href = 'projects.html') },
+    { group: 'Go to', label: 'Projects · MeetAI, WebhookRelay, Billing', hint: 'projects', run: () => (location.href = 'projects.html') },
     { group: 'Go to', label: 'About · skills, education', hint: 'about', run: () => (location.href = 'about.html') },
     { group: 'Go to', label: 'Contact', hint: 'contact', run: () => (location.href = 'contact.html') },
     { group: 'Actions', label: 'Ask my résumé a question', hint: 'ai', run: () => (window.askResume ? window.askResume() : (location.href = 'index.html#ask-wrap')) },

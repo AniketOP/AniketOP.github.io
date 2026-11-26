@@ -258,8 +258,8 @@
       push(topic, evt('evt_4a2c', '', 'crm'));
       push(topic, evt('evt_4a2b', '', 'acme'));
       push(outcome, evt('evt_4a2c', 'dead', 'DLQ'));
-      push(outcome, evt('evt_4a2c', 'retry', '16s'));
-      push(outcome, evt('evt_4a2c', 'retry', '4s'));
+      push(outcome, evt('evt_4a2c', 'retry', '480s'));
+      push(outcome, evt('evt_4a2c', 'retry', '240s'));
       push(outcome, evt('evt_4a2b', 'ok', '200'));
       setBreaker('open');
       delivered.textContent = count.toLocaleString('en-US');
@@ -279,10 +279,10 @@
         await wait(320);
         crm.classList.add('down');
         $('.st', crm).textContent = '503';
-        for (const delay of ['1s', '4s', '16s']) {
+        for (const delay of ['30s', '60s', '120s', '240s', '480s']) {
           push(outcome, evt(bad, 'retry', delay));
-          await wait(delay === '16s' ? 1100 : 750);
-          if (delay === '4s') { setBreaker('open'); }
+          await wait(delay === '480s' ? 1000 : 520);
+          if (delay === '120s') { setBreaker('open'); }
           await deliverOne(wait, 'acme');
         }
         push(outcome, evt(bad, 'dead', 'DLQ'));
@@ -374,23 +374,23 @@
     const poster = () => {
       tenants[1].classList.add('focus');
       tenants[0].classList.add('blocked');
-      req.textContent = 'GET /v1/invoices?tenant=acme  →  403 tenant_id mismatch';
+      req.textContent = 'GET /tenants/palm-grove/invoices  →  403 tenant mismatch';
     };
     Stage(ten, {
       poster,
       script: async (wait) => {
         tenants.forEach((t) => t.classList.remove('focus', 'blocked'));
-        req.textContent = 'session: tenant=globex · role=analyst';
+        req.textContent = 'session: tenant=green-acres · role=ADMIN';
         await wait(1000);
         tenants[1].classList.add('focus');
         await wait(900);
-        req.textContent = 'GET /v1/invoices?tenant=acme';
+        req.textContent = 'GET /tenants/palm-grove/invoices';
         await wait(900);
         tenants[0].classList.add('blocked');
-        req.textContent = 'GET /v1/invoices?tenant=acme  →  403 tenant_id mismatch';
+        req.textContent = 'GET /tenants/palm-grove/invoices  →  403 tenant mismatch';
         await wait(2200);
         tenants[0].classList.remove('blocked');
-        req.textContent = 'GET /v1/invoices  →  200 · 42 rows (globex only)';
+        req.textContent = 'GET /tenants/green-acres/invoices  →  200 · 42 invoices';
         await wait(2600);
       },
     });

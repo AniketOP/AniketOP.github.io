@@ -1325,3 +1325,8 @@ body::before {
 .eb-save { background: var(--ink); color: var(--bg); }
 .eb-hint { flex-basis: 100%; text-align: center; font-size: 0.6875rem; color: var(--muted); padding-bottom: 2px; }
 @media (prefers-reduced-motion: reduce) { .editbar { animation: none; } }
+
+/* project links + inline code (repo links)
+ */
+.step-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+p code, .fact code, .step code { font: 500 0.86em/1 var(--mono); padding: 2px 6px; border-radius: 6px; background: color-mix(in srgb, var(--ink) 7%, transparent); white-space: nowrap; }
